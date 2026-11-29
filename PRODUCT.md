@@ -31,7 +31,8 @@ Brands:
 
 - Services (confirmed by owner, 2026-11-18): chimney sweep and inspection, chimney repair, air duct cleaning, dryer vent cleaning.
 - Primary action: phone call. Secondary: quote form. No promotional price.
-- Phone number: **undecided**. A placeholder `(202) 555-0142` is in use until the owner supplies the real one.
+- Phone number: (202) 295-7249 (confirmed by owner 2026-11-29).
+- Domain: elitedmvclean.com (bought 2026-11-29 at GoDaddy).
 - Domain: being bought by the owner (2026-11-29). Wire it with `NEXT_PUBLIC_CHIMNEY_DOMAIN` (see `src/data/chimney.ts`); that one value drives the middleware rewrite, canonical URL, JSON-LD, robots.txt, sitemap.xml and llms.txt.
 - Exact service towns/counties: not confirmed by the owner. The page lists likely towns (`chimney.areas`) from the 2026-11-29 research (`docs/research/chimney-2026-11-29.md`); owner to confirm or edit.
 

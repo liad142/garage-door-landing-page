@@ -1,8 +1,8 @@
 import { brands } from "./brands";
 
-// PLACEHOLDER phone number. Replace both values before this page goes live.
-const PHONE = "+12025550142";
-const PHONE_DISPLAY = "(202) 555-0142";
+// Phone number confirmed by the owner 2026-11-29.
+const PHONE = "+12022957249";
+const PHONE_DISPLAY = "(202) 295-7249";
 
 // The brand's own domain, without protocol or "www." (for example "dmvchimney.com").
 // Set NEXT_PUBLIC_CHIMNEY_DOMAIN in Vercel once the domain is bought. While it is
