@@ -1,53 +1,63 @@
 # Design
 
-Scope: this file records the visual system of **DMV Chimney & Airduct** (`/chimney`) only. The three garage-door brands share an older config-driven template (`src/components/BrandPage.tsx`, colors in `src/data/brands.ts`) that is not documented here and must not inherit these rules.
+Scope: this file covers the visual system of **DMV Chimney & Airduct** (`/chimney`) only. The three garage-door brands share an older config-driven template (`src/components/BrandPage.tsx`, colors in `src/data/brands.ts`). That template is not documented here and must not inherit these rules.
 
 ## Overview
 
-The page is one DMV rowhouse cut open, read top to bottom: night sky, chimney stack, roof, upper floor, ground floor, basement, then the brick field the house stands on. Each service sits in the part of the house it cleans. A flue runs down the left edge of the page from the cap to the firebox.
+The page is bright, photo-led and calm, like a well-kept brick house on a clear day. The structure is the familiar home-service flow:
+
+1. Hero
+2. Service links
+3. Services
+4. How a visit works
+5. Why it's worth doing
+6. Service area
+7. Estimate
+8. FAQ
+9. Closing call
+
+The 2026-11-29 redesign replaced the earlier dark "cut-open rowhouse" concept. The owner found it gloomy and uninviting.
+
+The one signature shape is the **fireplace arch**: the hero photo sits in an arch-topped frame. Nothing else on the page is decorative.
 
 ## Colors
 
-All tokens live on `.dca` in `src/app/chimney/chimney.css`.
+All color tokens live on `.dca` in `src/app/chimney/chimney.css`.
 
 | Token | Value | Role |
 |---|---|---|
-| `--dca-sky` | `#0e1620` | Hero ground (night sky) |
-| `--dca-sky-2` | `#18273a` | Neighbouring rooftops silhouette |
-| `--dca-soot` | `#14100d` | Page ground below the house, inputs |
-| `--dca-room` | `#1e1814` | Room voids |
-| `--dca-brick` | `#9b3b24` | Cut walls, stack, estimate field |
-| `--dca-brick-deep` | `#6f2718` | Floor slabs, footing |
-| `--dca-air` | `#cfe3df` | Clean flue and duct runs, drawing lines, list ticks |
-| `--dca-mortar` | `#d9cab8` | Crown, level labels |
-| `--dca-ink` / `--dca-ink-2` | `#f4ece2` / `#cdbfae` | Text, secondary text |
-| `--dca-ember` | `#ffb224` | The call action only: buttons, phone number, focus ring, link underline |
+| `--dca-paper` | `#ffffff` | Page ground |
+| `--dca-mist` | `#eef4f3` | Clean-air tint: alternate sections, service links, step cards |
+| `--dca-line` | `#d8e2e0` | Borders, dividers |
+| `--dca-ink` | `#16323b` | Text, headings, estimate band |
+| `--dca-ink-2` | `#4c6168` | Secondary text |
+| `--dca-brick` | `#b4432c` | Call actions (buttons, call bar, links) and the logo |
+| `--dca-glow` | `#f6b23d` | Hearth glow: focus ring, phone number on dark, small bullets |
+| `--dca-sage` | `#2f7d6d` | Check marks |
 
-Ember is reserved for things that lead to a phone call or the estimate. It is never decoration.
+Brick is reserved for actions that lead to a call or the estimate.
 
 ## Typography
 
-Archivo (variable, `wght` + `wdth`), loaded with `next/font` in `src/app/chimney/page.tsx`.
+Both families are loaded with `next/font` in `src/app/chimney/page.tsx`.
 
-- Display (h1, h2, phone number): weight 800, width 116%, tracking -0.02em, balanced wrap.
-- Body: weight 400, 1.0625rem / 1.6, measure capped near 34–38em.
-- Level labels and figure captions: weight 700, width 78–82%, uppercase, tracking 0.1–0.14em.
+- **Display (h1–h4, phone numbers, figures):** Bricolage Grotesque 700, tight tracking (-0.02 to -0.035em), balanced wrap.
+- **Body:** Public Sans, 1.0625rem / 1.65, with the measure capped around 34–40em.
+- Labels use sentence case. No all-caps eyebrows.
 
 ## Layout
 
-- `--dca-stack` (left chimney column) and `--dca-wall` (right wall) frame every room; rooms are the voids between them.
-- Floors are separated by a 34px slab carrying the level name.
-- Section drawings (`src/components/chimney/Drawings.tsx`) share one stroke weight (1.5) and the palette above. They are decorative; the text carries the content.
-- Radius is 4px on controls, 0 on structure.
+- Max width is 1200px. The gutter is `clamp(16px, 4vw, 48px)`.
+- Service blocks alternate the side the photo sits on. Each block has an answer-first paragraph, then a "What's included" list and a "Signs" list.
+- Radius is 18px on cards and photos and 999px on buttons.
 
 ## Motion
 
-- Hero copy rises once on load; the cap sets onto the stack.
-- The flue's soot lining clears from the cap downward with scroll, a brush head on the clean edge (`FlueSweep.tsx`). With reduced motion or no JavaScript the flue rests clean.
-- Buttons scale to 0.97 on press; hover states are gated to hover-capable pointers.
-- Nothing else moves. No scroll fade-ins.
+The hero copy rises on load and the arch photo fades in. Nothing else moves on its own. With reduced motion, everything is static.
 
 ## Content rules
 
-- Print only owner-confirmed claims (see PRODUCT.md). No reviews, counts, prices or years until supplied.
-- The phone number lives in one constant in `src/data/chimney.ts`.
+- Print only owner-confirmed claims (see PRODUCT.md). No reviews, counts, prices, years in business or certification badges until the owner supplies them.
+- Safety figures must name their source (NFPA via CSIA, USFA).
+- The phone number and the domain each live in one place: `src/data/chimney.ts`.
+- Photos in `public/images/chimney/` are licensed stock stand-ins. Sources are in `public/images/chimney/SOURCES.md`.

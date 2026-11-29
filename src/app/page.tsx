@@ -36,11 +36,11 @@ export default function Home() {
             href={`/${chimney.slug}`}
             className="block rounded-2xl overflow-hidden bg-gray-900 hover:bg-gray-800 transition-colors border border-gray-800 hover:border-gray-600"
           >
-            <div className="h-2" style={{ backgroundColor: "#9b3b24" }} />
+            <div className="h-2" style={{ backgroundColor: "#b4432c" }} />
             <div className="p-6">
               <h2 className="text-xl font-bold text-white mb-1">{chimney.name}</h2>
               <p className="text-gray-400 text-sm mb-3">{chimney.area}</p>
-              <p className="text-sm font-medium" style={{ color: "#ffb224" }}>
+              <p className="text-sm font-medium" style={{ color: "#f6b23d" }}>
                 {chimney.phoneDisplay}
               </p>
             </div>

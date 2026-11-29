@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isChimneyHost } from "@/data/chimney";
 
 // Map custom domains to brand slugs
 const domainBrandMap: Record<string, string> = {
@@ -15,12 +16,17 @@ export function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
 
   // Check if this hostname maps to a brand
-  const brand = domainBrandMap[hostname];
+  // The chimney domain comes from NEXT_PUBLIC_CHIMNEY_DOMAIN (see src/data/chimney.ts).
+  const brand = domainBrandMap[hostname] ?? (isChimneyHost(hostname) ? "chimney" : undefined);
 
   if (brand) {
     // If we're on a custom domain and at the root, rewrite to the brand page
     if (pathname === "/") {
       return NextResponse.rewrite(new URL(`/${brand}`, request.url));
+    }
+    // On the chimney domain, /chimney duplicates the home page: send it to the root.
+    if (brand === "chimney" && pathname === "/chimney") {
+      return NextResponse.redirect(new URL("/", request.url), 308);
     }
     // If someone tries to access another brand's page on this domain, redirect to root
     if (["/tom", "/elite", "/dmv", "/chimney"].includes(pathname) && pathname !== `/${brand}`) {
